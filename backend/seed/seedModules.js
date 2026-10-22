@@ -810,6 +810,203 @@ const seedModules = async () => {
   });
 
   console.log("✓ Module 5 (Child Helpline and Safe Reporting) designed.");
+
+  // 6. Module: Freedom of Expression & Thought (UNCRC Articles 12–14)
+  const expressionModule = await Module.create({
+    title: "Freedom of Expression & Thought",
+    description: "Explore your right to share ideas, be heard in decisions that affect you, and practice respectful digital citizenship.",
+    topic: "Expression & Voice",
+    content: {
+      introduction: "Your thoughts, questions, and ideas matter. Under the UNCRC, children have the right to be heard and to think freely.",
+      story: "When Tara's school proposed canceling art and debate clubs to add extra test prep, students felt unheard. Instead of staying silent or posting angry rumors online, Tara and her classmates formed a student council, gathered constructive feedback from every grade, and presented a balanced proposal to the principal. Impressed by their respectful dialogue, the school kept the clubs running.",
+      keyPoints: [
+        "Every child has the right to express their views freely on matters affecting them, and adults must listen seriously (Article 12).",
+        "Children have the right to seek, receive, and share information and ideas through art, writing, speech, or safe media (Article 13).",
+        "Freedom of expression also carries a responsibility to respect others' rights, avoid cyberbullying, and verify facts before sharing (Article 14 & 13).",
+      ],
+    },
+    order: 6,
+    isPublished: true,
+  });
+
+  // Level 1: Child Voice, Student Councils & Responsible Expression
+  const expressionLvl1 = await Level.create({
+    moduleId: expressionModule._id,
+    levelNumber: 1,
+    title: "Your Voice & Respectful Dialogue",
+    description: "Learn how Articles 12–14 protect your opinions while balancing kindness, truth, and online responsibility.",
+    unlockRequirement: { previousLevelRequired: false, minimumScore: 0 },
+    order: 1,
+    isPublished: true,
+  });
+
+  // Quiz for Expression Level 1: 8 Multi-Difficulty Questions
+  await Quiz.create({
+    moduleId: expressionModule._id,
+    levelId: expressionLvl1._id,
+    title: "Freedom of Expression & Digital Citizenship Quiz",
+    description: "Test your understanding of child participation, freedom of thought, and responsible communication.",
+    passingScore: 50,
+    isPublished: true,
+    questions: [
+      {
+        question: "What does UNCRC Article 12 guarantee for every child capable of forming their own views?",
+        options: [
+          "The right to express those views freely in all matters affecting them",
+          "The right to speak only after turning 18",
+          "The right to ignore all school rules without discussion",
+          "The right to decide every family budget alone"
+        ],
+        correctAnswer: 0,
+        explanation: "Article 12 ensures children's voices are heard and given due weight in schools, communities, and legal decisions affecting them.",
+        points: 10,
+      },
+      {
+        question: "Under Article 13, through which mediums can children express their ideas and creativity?",
+        options: [
+          "Speaking, writing, art, music, print, or safe digital media",
+          "Only through handwritten letters to the government",
+          "Only during annual school exams",
+          "Only in private diaries that no one can read"
+        ],
+        correctAnswer: 0,
+        explanation: "Article 13 protects freedom of expression across spoken, written, artistic, and digital forms.",
+        points: 10,
+      },
+      {
+        question: "Does freedom of expression mean a person is allowed to cyberbully, harass, or spread hate against classmates online?",
+        options: [
+          "No, freedom of expression is limited when it harms the rights, safety, or reputation of others",
+          "Yes, anything typed online is automatically protected",
+          "Only if it is posted anonymously",
+          "Yes, as long as it is meant as a joke"
+        ],
+        correctAnswer: 0,
+        explanation: "Article 13 explicitly states that freedom of expression may be restricted to respect the rights and reputations of others.",
+        points: 10,
+      },
+      {
+        question: "You see a shocking rumor about a classmate shared in a group chat. What is the most responsible action?",
+        options: [
+          "Do not forward it, verify the facts, and speak up kindly or alert a trusted teacher if someone is being targeted",
+          "Forward it to more groups so everyone knows",
+          "Add funny emojis to make it spread faster",
+          "Assume everything online is true without checking"
+        ],
+        correctAnswer: 0,
+        explanation: "Stopping misinformation and refusing to amplify rumors protects your peers' dignity and keeps digital spaces safe.",
+        points: 10,
+      },
+      {
+        question: "How does a school student council support UNCRC Article 12?",
+        options: [
+          "By giving students a structured, respectful way to share feedback and co-create school improvements",
+          "By letting teachers make all decisions without asking students",
+          "By punishing students who ask questions",
+          "By replacing all classroom subjects"
+        ],
+        correctAnswer: 0,
+        explanation: "Student councils put Article 12 into practice by turning student ideas into constructive dialogue with school leaders.",
+        points: 10,
+      },
+      {
+        question: "What does UNCRC Article 14 protect?",
+        options: [
+          "The child's right to freedom of thought, conscience, and religion, with loving guidance from parents",
+          "Only the right to play outdoor sports",
+          "The right to skip school whenever tired",
+          "Only adult voting rights"
+        ],
+        correctAnswer: 0,
+        explanation: "Article 14 respects every child's inner beliefs, conscience, and values while recognizing parents' supportive role.",
+        points: 10,
+      },
+      {
+        question: "If two classmates strongly disagree on a school project idea, what reflects respectful dialogue?",
+        options: [
+          "Listening to each other's reasoning without insults and finding a fair compromise",
+          "Shouting louder until the other person gives up",
+          "Making fun of the other student's background",
+          "Refusing to work with anyone ever again"
+        ],
+        correctAnswer: 0,
+        explanation: "Healthy expression means defending ideas with respect and listening openly to different perspectives.",
+        points: 10,
+      },
+      {
+        question: "Why is access to reliable, age-appropriate information (books, libraries, safe internet) important for Article 13?",
+        options: [
+          "Because informed children can form thoughtful opinions, learn new skills, and make safer decisions",
+          "Because children should memorize every webpage",
+          "It is only useful for university students",
+          "Information has no connection to expressing opinions"
+        ],
+        correctAnswer: 0,
+        explanation: "Article 13 and Article 17 highlight that seeking and receiving trustworthy information empowers children to think critically.",
+        points: 10,
+      },
+    ],
+  });
+
+  // 7. Knowledge Hub: Articles, FAQs & Case Studies
+  await KnowledgeContent.create([
+    {
+      title: "What is the UNCRC?",
+      type: "ARTICLE",
+      summary: "An introduction to the United Nations Convention on the Rights of the Child.",
+      content: "The UN Convention on the Rights of the Child (UNCRC) is the most widely ratified human rights treaty in history. Adopted in 1989, it outlines the civil, political, economic, social, health, and cultural rights of every person under age 18—from education and play to protection and being heard.",
+      language: "en",
+      relatedModuleId: eduModule._id,
+      isPublished: true,
+    },
+    {
+      title: "Can children express opinions in school or legal decisions?",
+      type: "FAQ",
+      summary: "How Article 12 guarantees the child's right to be heard.",
+      content: "Yes! Article 12 of the UNCRC grants every child capable of forming their own views the right to express them freely in all matters affecting them—whether in school policies, family matters, or legal proceedings—with weight given to their age and maturity.",
+      language: "en",
+      relatedModuleId: expressionModule._id,
+      isPublished: true,
+    },
+    {
+      title: "The Story of Malala: The Fight for Girls' Education",
+      type: "CASE",
+      summary: "How one young advocate's courage inspired global action for schooling.",
+      content: "Malala Yousafzai spoke out for every girl's right to attend school even when facing severe threats. Her resilience sparked global awareness, led to the Malala Fund, and earned her the Nobel Peace Prize, showing how young voices can champion Article 28 worldwide.",
+      language: "en",
+      relatedModuleId: eduModule._id,
+      isPublished: true,
+    },
+    {
+      title: "Staying Safe While Speaking Up Online",
+      type: "ARTICLE",
+      summary: "Practical digital citizenship habits for sharing ideas safely.",
+      content: "Sharing your art, writing, or opinions online can be empowering, but safety comes first. Keep personal details (home address, school name, phone number) private, verify facts before reposting, and never hesitate to block and report anyone who harasses you.",
+      language: "en",
+      relatedModuleId: safetyModule._id,
+      isPublished: true,
+    },
+    {
+      title: "How Youth Advocates Improved Neighborhood Clean Water",
+      type: "CASE",
+      summary: "Students using Article 24 and Article 12 to fix local drinking water access.",
+      content: "In several communities, school eco-clubs documented broken water taps and presented water-quality logs to local municipal leaders. By combining facts with their right to health (Article 24) and participation (Article 12), students helped secure safe filtration stations for their schools.",
+      language: "en",
+      relatedModuleId: healthModule._id,
+      isPublished: true,
+    },
+    {
+      title: "How does Childline 1098 protect my privacy?",
+      type: "FAQ",
+      summary: "Understanding confidentiality when calling emergency child helplines.",
+      content: "Childline 1098 is a free, 24/7 confidential helpline. Trained counselors listen without judgment, prioritize your immediate safety, and allow you to report emergencies or ask for guidance without exposing your identity to anyone who might put you at risk.",
+      language: "en",
+      relatedModuleId: helplineModule._id,
+      isPublished: true,
+    },
+  ]);
+
+  console.log("✓ Seeded Modules 1–6, Levels, Quizzes, and Knowledge Content.");
 };
 
 module.exports = seedModules;
