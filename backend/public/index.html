@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduRights Platform</title>
+    <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            var saved = localStorage.getItem('theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <a href="#app-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
+    <header>
+        <a href="#home" class="logo" aria-label="EduRights Home" onclick="showPage(token ? 'dashboard' : 'home'); return false;">
+            <svg class="brand-emblem" viewBox="0 0 120 110" fill="none" aria-hidden="true">
+                <path d="M21 69V26C30 26 39 29 47 34" stroke="var(--brand-gold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 74V19C42 20 51 25 58 34V93" stroke="var(--brand-navy)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 77C35 77 48 82 58 93" stroke="var(--brand-navy)" stroke-width="6" stroke-linecap="round"/>
+                <path d="M64 24H96V49C96 71 80 86 58 93" stroke="var(--brand-navy)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M65 35H85V50C85 65 75 76 64 82" stroke="var(--brand-gold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="brand-wordmark"><span class="brand-edu">Edu</span><span class="brand-rights">Rights</span></span>
+        </a>
+        <nav aria-label="Primary navigation">
+            <ul id="nav-links">
+                <li><a href="#home" data-i18n="navHome" onclick="showPage('home'); return false;">Home</a></li>
+                <li><a href="#modules" data-i18n="navModules" onclick="showPage('modules'); return false;">Modules</a></li>
+                <li><a href="#knowledge" data-i18n="navKnowledge" onclick="showPage('knowledge'); return false;">Knowledge Hub</a></li>
+                <li class="auth-hide"><a href="#login" data-i18n="navLogin" onclick="showPage('login'); return false;">Login</a></li>
+                <li class="auth-hide"><a href="#register" data-i18n="navRegister" onclick="showPage('register'); return false;">Register</a></li>
+                <li class="auth-show" style="display: none;"><a href="#dashboard" data-i18n="navDashboard" onclick="showPage('dashboard'); return false;">Dashboard</a></li>
+                <li class="auth-show" style="display: none;"><a href="#leaderboard" data-i18n="navLeaderboard" onclick="showPage('leaderboard'); return false;">Leaderboard</a></li>
+                <li class="auth-show" style="display: none;"><a href="#logout" data-i18n="navLogout" onclick="logout(); return false;">Logout</a></li>
+                <li>
+                    <div class="lang-switch" role="group" aria-label="Language switcher">
+                        <button type="button" id="langBtnEn" class="lang-btn active" aria-pressed="true" aria-label="Switch language to English" onclick="setLanguage('en')">EN</button>
+                        <button type="button" id="langBtnHi" class="lang-btn" aria-pressed="false" aria-label="भाषा हिन्दी में बदलें" onclick="setLanguage('hi')">हिं</button>
+                    </div>
+                </li>
+                <li>
+                    <button type="button" id="themeToggleBtn" class="theme-btn" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="app-content" tabindex="-1">
+        <!-- Dynamic content goes here -->
+    </main>
+
+    <footer>
+        <p data-i18n="footerText">&copy; 2026 EduRights Platform</p>
+    </footer>
+
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -18,6 +18,13 @@ const badgeSchema = new mongoose.Schema(
       type: String,
     },
 
+    translations: {
+      hi: {
+        name: String,
+        description: String,
+      },
+    },
+
     requirement: {
       type: {
         type: String,

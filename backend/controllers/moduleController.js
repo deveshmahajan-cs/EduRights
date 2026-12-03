@@ -1,5 +1,5 @@
 const asyncHandler = require("express-async-handler");
-const { Module, Level, Quiz } = require("../models");
+const { Module, Level } = require("../models");
 
 // @desc   Get all published modules
 // @route  GET /api/modules
@@ -53,11 +53,7 @@ const deleteModule = asyncHandler(async (req, res) => {
   }
   // Clean up levels in module
   await Level.deleteMany({ moduleId: req.params.moduleId });
-  
-  // Clean up quizzes in module
-  await Quiz.deleteMany({ moduleId: req.params.moduleId });
-
-  res.json({ message: "Module and related levels and quizzes removed" });
+  res.json({ message: "Module and related levels removed" });
 });
 
 module.exports = {

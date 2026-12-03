@@ -43,6 +43,19 @@ const moduleSchema = new mongoose.Schema(
       trim: true,
     },
 
+    translations: {
+      hi: {
+        title: String,
+        description: String,
+        topic: String,
+        content: {
+          introduction: String,
+          story: String,
+          keyPoints: [String],
+        },
+      },
+    },
+
     order: {
       type: Number,
       default: 0,
@@ -57,7 +70,5 @@ const moduleSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
-
-moduleSchema.index({ isPublished: 1, order: 1 });
 
 module.exports = mongoose.model("Module", moduleSchema);

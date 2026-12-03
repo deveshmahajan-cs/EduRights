@@ -7,7 +7,7 @@ const progressService = require("../services/progressService");
 // @access Private
 const getMyProgress = asyncHandler(async (req, res) => {
   const progressList = await Progress.find({ userId: req.user._id })
-    .populate("moduleId", "title topic order")
+    .populate("moduleId", "title topic order translations")
     .sort({ updatedAt: -1 });
 
   res.json(progressList);

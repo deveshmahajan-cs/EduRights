@@ -1,0 +1,26 @@
+{
+  "name": "edurights",
+  "version": "1.0.0",
+  "description": "EduRights - Interactive Child Rights Education Platform (Backend API)",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev",
+    "install:backend": "npm --prefix backend install",
+    "seed": "npm --prefix backend run seed",
+    "seed:admin": "npm --prefix backend run seed:admin",
+    "seed:modules": "npm --prefix backend run seed:modules",
+    "seed:badges": "npm --prefix backend run seed:badges",
+    "test:crud": "npm --prefix backend run test:crud"
+  },
+  "keywords": [
+    "child-rights",
+    "education",
+    "gamification",
+    "mongodb",
+    "express",
+    "nodejs"
+  ],
+  "author": "EduRights Team",
+  "license": "ISC"
+}

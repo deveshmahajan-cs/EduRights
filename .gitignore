@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+*/node_modules/
+.pnp
+.pnp.js
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+!*/.env.example
+
+# Logs & Debugging
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+backend_crud.log
+
+# Build Outputs
+dist/
+build/
+out/
+.next/
+
+# Testing & Coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# Temporary & Cache
+.cache/
+.temp/
+tmp/
+temp/
+
+# OS Specific
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE & Editor Specific
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
