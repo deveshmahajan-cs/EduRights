@@ -34,6 +34,25 @@ const knowledgeContentSchema = new mongoose.Schema(
       default: "en",
     },
 
+    sourceName: {
+      type: String,
+      trim: true,
+    },
+
+    sourceUrl: {
+      type: String,
+      trim: true,
+    },
+
+    translations: {
+      hi: {
+        title: String,
+        summary: String,
+        content: String,
+        sourceName: String,
+      },
+    },
+
     relatedModuleId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Module",

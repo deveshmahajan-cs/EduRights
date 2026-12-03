@@ -45,6 +45,14 @@ const questionSchema = new mongoose.Schema(
       default: 10,
       min: 0,
     },
+
+    translations: {
+      hi: {
+        question: String,
+        options: [String],
+        explanation: String,
+      },
+    },
   },
   {
     _id: true,
@@ -94,6 +102,13 @@ const quizSchema = new mongoose.Schema(
       default: 50,
       min: 0,
       max: 100,
+    },
+
+    translations: {
+      hi: {
+        title: String,
+        description: String,
+      },
     },
 
     isPublished: {

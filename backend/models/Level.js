@@ -45,6 +45,13 @@ const levelSchema = new mongoose.Schema(
       required: true,
     },
 
+    translations: {
+      hi: {
+        title: String,
+        description: String,
+      },
+    },
+
     isPublished: {
       type: Boolean,
       default: false,
@@ -64,7 +71,5 @@ levelSchema.index(
     unique: true,
   }
 );
-
-levelSchema.index({ isPublished: 1, order: 1 });
 
 module.exports = mongoose.model("Level", levelSchema);

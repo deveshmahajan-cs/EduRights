@@ -7,8 +7,9 @@ const validate = (schemaOrFn) => {
     if (schemaOrFn && typeof schemaOrFn.safeParse === "function") {
       const result = schemaOrFn.safeParse(req.body);
       if (!result.success) {
-        const errorMessages = result.error.errors.map((e) =>
-          e.path.length > 0 ? `${e.path.join(".")}: ${e.message}` : e.message
+        const issues = result.error.issues || result.error.errors || [];
+        const errorMessages = issues.map((e) =>
+          e.path && e.path.length > 0 ? `${e.path.join(".")}: ${e.message}` : e.message
         );
         return res.status(400).json({
           message: "Validation Error",

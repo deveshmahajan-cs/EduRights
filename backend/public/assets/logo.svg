@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" fill="none">
+  <!-- Outer Gold Book Page (left) -->
+  <path d="M21 69V26C30 26 39 29 47 34" stroke="#B6914D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner Navy Book Page & Spine (left) -->
+  <path d="M31 74V19C42 20 51 25 58 34V93" stroke="#0F2747" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom Navy Book Base Curve -->
+  <path d="M21 77C35 77 48 82 58 93" stroke="#0F2747" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Outer Navy Shield (right) -->
+  <path d="M64 24H96V49C96 71 80 86 58 93" stroke="#0F2747" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner Gold Shield (right) -->
+  <path d="M65 35H85V50C85 65 75 76 64 82" stroke="#B6914D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

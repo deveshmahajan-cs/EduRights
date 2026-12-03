@@ -1,5 +1,6 @@
 require("dotenv").config();
 const express = require("express");
+const path = require("path");
 const cors = require("cors");
 const connectDB = require("./config/db");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
@@ -40,6 +41,17 @@ app.use("/api/badges", badgeRoutes);
 app.use("/api/leaderboard", leaderboardRoutes);
 app.use("/api/knowledge", knowledgeRoutes);
 app.use("/api/feedback", feedbackRoutes);
+
+// Serve frontend static files
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Fallback for SPA routing (leave /api/* unmatched routes for JSON 404 handler)
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api')) {
+    return next();
+  }
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 // Error Handling Middlewares
 app.use(notFound);
