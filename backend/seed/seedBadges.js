@@ -1,6 +1,8 @@
 const { Badge } = require("../models");
 
+// Gamification badge rules & achievement taxonomy (Week 1 foundation + Week 3 advanced badges)
 const badgesData = [
+  // Foundation Badges (Week 1)
   {
     name: "First Steps",
     description: "Completed your first quiz on child rights!",
@@ -19,7 +21,7 @@ const badgesData = [
   },
   {
     name: "Rights Champion",
-    description: "Completed 3 quizzes successfully.",
+    description: "Completed 3 child rights quizzes successfully.",
     icon: "🏆",
     translations: {
       hi: {
@@ -35,7 +37,7 @@ const badgesData = [
   },
   {
     name: "Perfect Scholar",
-    description: "Scored 100% on a level quiz!",
+    description: "Scored 100% on any educational level quiz!",
     icon: "💯",
     translations: {
       hi: {
@@ -51,7 +53,7 @@ const badgesData = [
   },
   {
     name: "Point Pioneer",
-    description: "Earned 100 total points across all learning modules.",
+    description: "Earned 100 total learning points across all modules.",
     icon: "⚡",
     translations: {
       hi: {
@@ -81,6 +83,58 @@ const badgesData = [
     },
     isActive: true,
   },
+
+  // Advanced Milestone Badges (Week 3)
+  {
+    name: "Truth Seeker",
+    description: "Completed 5 quizzes exploring safety, boundaries, and emergency helplines.",
+    icon: "🔍",
+    requirement: {
+      type: "QUIZ_COMPLETION",
+      value: 5,
+    },
+    isActive: true,
+  },
+  {
+    name: "Equality Advocate",
+    description: "Mastered 2 complete learning modules promoting equal rights for all children.",
+    icon: "⚖️",
+    requirement: {
+      type: "MODULE_COMPLETION",
+      value: 2,
+    },
+    isActive: true,
+  },
+  {
+    name: "Health Hero",
+    description: "Reached advanced milestones across primary health, clean water, and sanitation.",
+    icon: "🛡️",
+    requirement: {
+      type: "LEVEL_REACHED",
+      value: 3,
+    },
+    isActive: true,
+  },
+  {
+    name: "Play Champion",
+    description: "Earned 200 total learning points championing recreation, arts, and well-being.",
+    icon: "⚽",
+    requirement: {
+      type: "POINTS_REACHED",
+      value: 200,
+    },
+    isActive: true,
+  },
+  {
+    name: "Master of Rights",
+    description: "Demonstrated exemplary mastery by completing 3 full child rights modules!",
+    icon: "👑",
+    requirement: {
+      type: "MODULE_COMPLETION",
+      value: 3,
+    },
+    isActive: true,
+  },
 ];
 
 const seedBadges = async () => {
@@ -92,7 +146,7 @@ const seedBadges = async () => {
     },
   }));
   await Badge.bulkWrite(operations);
-  console.log(`✓ Seeded ${badgesData.length} Badges.`);
+  console.log(`✓ Seeded ${badgesData.length} Badges into gamification catalog.`);
 };
 
 module.exports = seedBadges;
