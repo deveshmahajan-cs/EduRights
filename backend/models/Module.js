@@ -43,6 +43,19 @@ const moduleSchema = new mongoose.Schema(
       trim: true,
     },
 
+    translations: {
+      hi: {
+        title: String,
+        description: String,
+        topic: String,
+        content: {
+          introduction: String,
+          story: String,
+          keyPoints: [String],
+        },
+      },
+    },
+
     order: {
       type: Number,
       default: 0,

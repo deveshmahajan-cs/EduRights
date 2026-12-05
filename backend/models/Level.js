@@ -45,6 +45,13 @@ const levelSchema = new mongoose.Schema(
       required: true,
     },
 
+    translations: {
+      hi: {
+        title: String,
+        description: String,
+      },
+    },
+
     isPublished: {
       type: Boolean,
       default: false,
